@@ -52,10 +52,6 @@ Build the module:
 
     make KVERSION=6.19.3
 
-Build the `reader` utility:
-
-    make reader
-
 Clean the build:
 
     make clean
