@@ -19,13 +19,13 @@ is called, I can just force a jump to my handler that logs this
 information or increments some sort of counter.
 
 The way this works is to literally patch the first instruction in
-memory at the address where any function lives with a breakpoint that
+memory at the address where a function lives, with a breakpoint that
 will give control to us, all during runtime! We can then jump to the
 original address + offset if we want to return to the original flow,
 or maybe not.
 
-This can also be done when a function is about to return, buy
-changing the return address that was placed in the stack by the
+This can also be done when a function is about to return (kretprobe),
+by changing the return address that was placed in the stack by the
 caller.
 
 If the architecture allows it, instead of setting up a breakpoint we
